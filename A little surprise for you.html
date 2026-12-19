@@ -190,6 +190,7 @@ h1{font-size:clamp(30px,7vw,44px);line-height:1.1;color:var(--ink)}
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT"><div class="card"><h2 id="popT">Stuck on this one?</h2><p>That was 25 moves. You can keep sliding, or skip ahead. There’s something waiting for you either way.</p><div class="row"><button class="btn ghost" id="keep">Keep trying</button><button class="btn" id="skip">Next</button></div></div></div>
 <div class="toast" id="toast"></div>
 <audio id="aud" preload="auto"></audio>
+<audio id="bgMusic" src="background-music.mp3" preload="auto" loop></audio>
 <script>
 /* ===== EDIT ME ===== */
 const CFG = {
@@ -274,6 +275,12 @@ yes.onclick=()=>{no.style.display="none";hearts(30);show("s3")};
 function hearts(n){for(let i=0;i<n;i++){setTimeout(()=>{const h=document.createElement("div");h.className="heart";h.textContent=Math.random()>.3?"♥":"✦";h.style.left=Math.random()*100+"vw";h.style.fontSize=14+Math.random()*30+"px";h.style.animationDuration=2.4+Math.random()*2+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),5000)},i*90)}}
 /* voice */
 const aud=$("aud"),vm=$("vm"),wave=$("wave");
+const bgMusic=$("bgMusic");let bgWasPlaying=false;
+function playBackground(){bgMusic.play().catch(()=>{bgMusic.dataset.autoplayBlocked="true"})}
+function pauseForVoice(){bgWasPlaying=!bgMusic.paused;if(bgWasPlaying)bgMusic.pause()}
+function resumeBackground(){if(bgWasPlaying)playBackground()}
+playBackground();
+["pointerdown","keydown"].forEach(event=>addEventListener(event,()=>{if(bgMusic.dataset.autoplayBlocked==="true"){bgMusic.dataset.autoplayBlocked="false";playBackground()}},{once:true}));
 for(let i=0;i<34;i++){const u=document.createElement("u");u.style.height=(18+Math.abs(Math.sin(i*1.7)*60)+Math.random()*20)+"%";u.style.animationDelay=(i%7)*.08+"s";wave.appendChild(u)}
 const bars=[...wave.children];let demo=false,demoT=0,demoI;
 const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
@@ -282,9 +289,12 @@ function prog(p,d){bars.forEach((b,i)=>b.classList.toggle("f",i/bars.length<p));
 aud.addEventListener("timeupdate",()=>prog(aud.currentTime/(aud.duration||1),aud.duration||0));
 aud.addEventListener("ended",()=>{vm.classList.remove("playing");prog(0,aud.duration||0)});
 aud.addEventListener("loadedmetadata",()=>prog(0,aud.duration));
+aud.addEventListener("play",pauseForVoice);
+aud.addEventListener("pause",resumeBackground);
+aud.addEventListener("ended",resumeBackground);
 $("play").onclick=()=>{
-  if(demo){if(vm.classList.contains("playing")){clearInterval(demoI);vm.classList.remove("playing");return}
-    vm.classList.add("playing");toast("Demo only: the real voice message isn’t added yet");demoI=setInterval(()=>{demoT+=.1;prog(demoT/12,12);if(demoT>=12){clearInterval(demoI);demoT=0;vm.classList.remove("playing")}},100);return}
+  if(demo){if(vm.classList.contains("playing")){clearInterval(demoI);vm.classList.remove("playing");resumeBackground();return}
+    pauseForVoice();vm.classList.add("playing");toast("Demo only: the real voice message isn’t added yet");demoI=setInterval(()=>{demoT+=.1;prog(demoT/12,12);if(demoT>=12){clearInterval(demoI);demoT=0;vm.classList.remove("playing");resumeBackground()}},100);return}
   if(aud.paused){aud.play();vm.classList.add("playing")}else{aud.pause();vm.classList.remove("playing")}};
 /* letter */
 $("letter").innerHTML=`<h2>Dear ${CFG.her};</h2>`+CFG.letter.map(p=>`<p>${p}</p>`).join("")+`<p class="sig">Yours truly;<br>${CFG.me}</p>`;
