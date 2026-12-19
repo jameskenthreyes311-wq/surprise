@@ -198,7 +198,7 @@ const CFG = {
   photo: "puzzle.jpg",   // default photo for the puzzle
   voice: "",             // voice message (data URL). Empty = demo mode
   letter: [
-    "Hi!, Its me Kenth James or Jing bwhahah, naabot mn ka ani kay gi scan mn nimo ang qr-code hehe so hi gwapa hope nalipay ka sa gi hatag nako, una palang ni damo pa sunud bwahhaha and I am so blessed sa Life mo mag padayun ta mag serve kay Lord and maging faithful ta always and thank you sa mga saway mga kasaba bwahhaha and Bel naa rako diri pirmi para sa imoha. mag wait ko if okey na ipakita nako na seryuso ko sa atua , I like you bel hope di no ma undang huh walay ma undang nana, Enjoy always and be happy always mwahhh . mao rato asawa koo babyee!!"
+    "Hi!, Its me Kenth James or Jing bwhahah, naabot mn ka ani kay gi scan mn nimo ang qr-code. hehe so hi gwapa hope nalipay ka sa gi hatag nako, una palang ni damo pa sunud bwahhaha , and I am so blessed sa Life mo mag padayun ta mag serve kay Lord and maging faithful ta always and thank you sa mga saway mga kasaba sa time na ginahatag nimo sako bwahhaha and Bel naa rako diri pirmi para sa imoha. mag wait ko if okey tanan .ipakita nako na seryuso ko sa atua , I like you bel hope di ni ma undang huh walay ma undang nana, Enjoy always and be happy always mwahhh . mao rato asawa koo babyee!!"
   ]
 };
 /* =================== */
@@ -287,7 +287,7 @@ $("play").onclick=()=>{
     vm.classList.add("playing");toast("Demo only: the real voice message isn’t added yet");demoI=setInterval(()=>{demoT+=.1;prog(demoT/12,12);if(demoT>=12){clearInterval(demoI);demoT=0;vm.classList.remove("playing")}},100);return}
   if(aud.paused){aud.play();vm.classList.add("playing")}else{aud.pause();vm.classList.remove("playing")}};
 /* letter */
-$("letter").innerHTML=`<h2>Dear ${CFG.her},</h2>`+CFG.letter.map(p=>`<p>${p}</p>`).join("")+`<p class="sig">Yours truly;<br>${CFG.me}</p>`;
+$("letter").innerHTML=`<h2>Dear ${CFG.her};</h2>`+CFG.letter.map(p=>`<p>${p}</p>`).join("")+`<p class="sig">Yours truly;<br>${CFG.me}</p>`;
 $("env").onclick=()=>{const e=$("env");if(e.classList.contains("open"))return;e.classList.add("open");hearts(14);setTimeout(()=>{e.style.display="none";$("letterLayout").classList.add("on");$("letterLayout").scrollIntoView({behavior:"smooth",block:"center"})},650)};
 /* mascot eyes */
 const eyes=[...document.querySelectorAll("#mas .eye")],eb=[[54,82],[106,82]],mas=$("mas");
