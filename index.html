@@ -47,9 +47,6 @@ h1{font-size:clamp(30px,7vw,44px);line-height:1.1;color:var(--ink)}
 .btn.ghost{background:var(--paper);color:var(--ink);box-shadow:0 5px 0 var(--ink)}
 .peek{position:absolute;inset:12px;border-radius:14px;background-size:cover;opacity:0;pointer-events:none;transition:opacity .25s}
 .frame.peeking .peek{opacity:1}
-.link{background:none;color:var(--soft);text-decoration:underline;font-size:.85em;opacity:.8}
-.setup{display:none;flex-direction:column;gap:6px;background:var(--card);padding:12px 16px;border-radius:18px;font-size:.85em;text-align:left}
-.setup.on{display:flex}.setup input{font:inherit;font-size:.9em;max-width:100%}
 /* question */
 .bubble{position:relative;background:var(--paper);padding:14px 22px;border-radius:22px;box-shadow:0 0 0 3px var(--ink);min-height:56px;display:grid;place-items:center}
 .bubble::after{content:"";position:absolute;bottom:-14px;left:50%;margin-left:-12px;border:12px solid transparent;border-top-color:var(--ink);border-bottom:0}
@@ -154,11 +151,6 @@ h1{font-size:clamp(30px,7vw,44px);line-height:1.1;color:var(--ink)}
       <button class="btn ghost" id="shuf">shuffle</button>
       <button class="btn" id="skipB" style="display:none">Next</button>
     </div>
-    <button class="link" id="setupT">add our photo &amp; voice (preview)</button>
-    <div class="setup" id="setup">
-      <label>Photo of us <input type="file" accept="image/*" id="fp"></label>
-      <label>Voice message <input type="file" accept="audio/*" id="fv"></label>
-    </div>
   </section>
   <!-- 2 question -->
   <section class="stage" id="s2">
@@ -252,9 +244,6 @@ $("skip").onclick=skip;$("skipB").onclick=skip;
 function win(){locked=true;board.classList.add("done");$("lastT").style.opacity=1;hearts(18);toast("You did it ♥");setTimeout(()=>{show("s2")},1700)}
 $("shuf").onclick=shuffle;
 const pk=$("peekBtn"),fr=$("frame");["pointerdown"].forEach(e=>pk.addEventListener(e,()=>fr.classList.add("peeking")));["pointerup","pointerleave","pointercancel"].forEach(e=>pk.addEventListener(e,()=>fr.classList.remove("peeking")));
-$("setupT").onclick=()=>$("setup").classList.toggle("on");
-$("fp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{photoSrc=r.result;build()};r.readAsDataURL(f)};
-$("fv").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{voiceSrc=r.result;setAudio()};r.readAsDataURL(f)};
 /* question */
 const nos=["No","Are you sure?","Really?","Think again…","Nope-nope","Last chance","Please?","Okay… try me"];
 const speechLines=["HIIIII SABELLLLLLLLLL","HIIIIIII GWAPAAAA!!!!!!!","HAPPPPYY KA?","I MISSS YOUUU POOOOOO!!!!","HAPPPYYY CHRISTMAS PARTY HEHE HOPE YOU ENJOY"];
